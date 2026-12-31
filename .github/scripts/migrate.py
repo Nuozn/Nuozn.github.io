@@ -50,8 +50,8 @@ if os.path.exists('Release'):
     now = email.utils.formatdate(usegmt=True)
     for ln in open('Release', 'r', encoding='utf-8', errors='replace').read().split('\n'):
         s = ln.strip()
-        if s in ALG:
-            cur = ALG[s]
+        if s.rstrip(':') in ALG:
+            cur = ALG[s.rstrip(':')]
             out.append(ln)
             continue
         if s == '':
