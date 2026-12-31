@@ -1,0 +1,59 @@
+{
+ "class": "DepictionTabView",
+ "minVersion": "0.4",
+ "headerImage": "https://nuozena.github.io/header-banner.jpg",
+ "tintColor": "#A2E9FC",
+ "tabs": [
+  {
+   "class": "DepictionStackView",
+   "tabname": "角色详情",
+   "views": [
+    {
+     "class": "DepictionButtonView",
+     "text": "欢迎使用诺泽娜的越狱源",
+     "action": "",
+     "tintColor": "#A2E9FC"
+    },
+    {
+     "class": "DepictionMarkdownView",
+     "markdown": "朗读任何通知消息_________仅测试，有问题请卸载，由来了老弟修复支持多巴胺越狱！关闭自动语言检测，就是说中文了，开车不方便看消息神器。\n**插件形态**：设置面板开关\n\n**作用范围**：桌面 SpringBoard\n\n**使用方式**：安装后进入「设置」→ 插件设置 → 对应插件名中调整各项参数"
+    },
+    {
+     "class": "DepictionSeparatorView"
+    },
+    {
+     "class": "DepictionMarkdownView",
+     "markdown": "**功能一览**\n\n- 播报时间\n- 电量、充满电时播报、充电中\n- 播报来电、播报未接来电、持续时长\n- 播报正在播放的歌曲\n- 播报触控 ID 成功、播报触控 ID 失败\n- 变量概览\n- 通知\n- 过滤类型\n- 应用打开时拦截\n- 播报时机\n- 必须满足所有条件\n- 充电中\n- 未播放音乐时\n- 蓝牙\n- Wi-Fi 已连接\n- 耳机已连接\n- 仅在特定时间、开始时间、结束时间\n- 仅在特定星期\n- 通知\n- 排队播报\n- 取消按钮\n- 专注模式时播报、静音时播报\n- 强制扬声器\n- 蓝牙\n- 暂停音乐\n- 重复相同信息\n- 无联系人时行为\n- 自动\n- 使用系统音量\n- 播报选项、播报条件、自定义信息、语音设置"
+    },
+    {
+     "class": "DepictionSeparatorView"
+    },
+    {
+     "class": "DepictionMarkdownView",
+     "markdown": "**补充说明**\n\n- 按指定时间间隔播报时间. 仅在满足语音条件时才会发声. 自动语言已禁用, 将使用默认语言.\n- 播报来电姓名,未接来电或上次通话时长. 仅在满足语音条件时才会发声. 自动语言已禁用, 将使用默认语言.\n- 播报当前播放的歌曲. 仅在满足语音条件时才会发声. 自动语言已启用.\n- 触控 ID 认证成功或失败时播报自定义信息. 仅在满足语音条件时才会发声. 自动语言已启用.\n- 可用于在自定义信息中获取数据的变量列表.\n- 通知播报内容.\n- 时间播报内容.\n- 电量播报内容."
+    },
+    {
+     "class": "DepictionSeparatorView"
+    },
+    {
+     "class": "DepictionSubheaderView",
+     "title": "版本信息"
+    },
+    {
+     "class": "DepictionMarkdownView",
+     "markdown": "- 当前版本：**1.8.19**\n- 开发者：merdok"
+    }
+   ]
+  },
+  {
+   "class": "DepictionStackView",
+   "tabname": "抽取记录",
+   "views": [
+    {
+     "class": "DepictionMarkdownView",
+     "markdown": "**1.8.19**\n- 朗读任何通知消息_________仅测试，有问题请卸载，由来了老弟修复支持多巴胺越狱！关闭自动语言检测，就是说中文了，开车不方便看消息神器\n- 逐应用自定义信息\n- 通知变量\n- 时间播报变量\n- 电量播报变量\n- 来电变量\n- 未接来电变量\n- 通话时长变量"
+    }
+   ]
+  }
+ ]
+}

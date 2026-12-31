@@ -1,0 +1,28 @@
+Origin: 泽娜源
+Label: 泽娜源
+Suite: stable
+Codename: zena
+Architectures: iphoneos-arm64 iphoneos-arm
+Components: main
+Description: 泽娜源 - 稳定插件
+Date: Thu, 31 Dec 2026 18:09:05 GMT
+MD5Sum:
+ 027cf2076a9a0126e7b3b9978fe8a3ce          1490853 Packages
+ a9254f88c88b703263119a145174181d           282656 Packages.bz2
+ 5e9190af23bec008a999cd9122f199da           403546 Packages.gz
+ 0badf3531755e2acfd55392fb283429f           300448 Packages.xz
+SHA1:
+ 8e2fa532e1fdf2cb1541f9d4d5fa9e12fce4db90          1490853 Packages
+ d2a568d9e38245e44e852cb34852d26f43d0b8ba           282656 Packages.bz2
+ b03d19377a097e1d324cd0aa8b1a631b9653f5c1           403546 Packages.gz
+ edfc75538838b4ac593e624c74a26e019e8137a6           300448 Packages.xz
+SHA256:
+ e1df0e57576e8255315fbf693be9da9a8138656c416b5b6680124f110384d4c5          1490853 Packages
+ 3bf49d698d24552a5eacdf00114174cee7e52945cab103cc7a95cad506424155           282656 Packages.bz2
+ 27e58c3cdf00bed8c5877503951af3cb464f4f82a13bf1b0a0b0f42ad76d8de0           403546 Packages.gz
+ 57c6d48b8400391e9af081ff2a0f91377a21fa619b47086ec3c5423e9c263830           300448 Packages.xz
+SHA512:
+ f44ad87ffc31369648b90fd0611b2799c4713b4f6c3da926eb9b626f11b6c662cdd5295a8bfc20c1d0bd9b5e8c1e35940d3145649a3848fe901b3771c6fa6455          1490853 Packages
+ 7ba30e2d441d7964521652d67ef2532e85f7237f2334bcddcef567ddf726c10f9f15cd592fcd2c593a4ffac9ae0a70104c687d2eccf9a870285bba02eb2d89ab           282656 Packages.bz2
+ ccd0ca8bcabb7d4caad959295faaf19ba168dacf8578100aa47dde06120f43180d18b5e14b1c3f423893db6be1c31943b937cac691a59dc67e57442e9405f373           403546 Packages.gz
+ 2682e0e98cfdcdac4507f32d725df8685518110ed366c2bada9218ecbd40a247fa89db55ae4c127c04399f8a8c2d9278a04b33003eafc351ff278d232e83758c           300448 Packages.xz
