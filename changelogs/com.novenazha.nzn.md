@@ -1,3 +1,36 @@
+### 5.2.0（悬浮底栏点文件夹修复版）
+
+- 修复「退出 App 后快速点文件夹，文件夹弹一下自动关」：仅当悬浮底栏的「Dock 隐藏时机」选「切换器」或「都开启」时出现，选「App」或「无」一切正常
+- 根因在内置 FloatingDockXVI：这两个选项下，系统转场回调会触发插件在两个转场钩子里调用补显 Dock 的 `_presentFloatingDockIfDismissedAnimated:`，把刚退出的 App 场景当成「需要重新浮起 Dock」，顺手把刚点开的文件夹收起
+- 修复方式：只把转场钩子里满足条件就调用「补显 Dock」的那两条 `bl` 改成 `nop`（arm64e 切片 0x5c14、0x5e1c；arm64 切片 0x5d20、0x5f14，均为指令地址），转场钩子的其余逻辑与世界状态判断全部保留；Dock 隐藏时机选项、从切换器回桌面恢复 Dock 的行为不变
+- 独立悬浮底栏包已声明冲突，故直接修进整合包内置 dylib，不需要也不建议另装独立修复包
+- 本次仅替换 `FloatingDockXVI.dylib`，其余 1290 个文件全部保留（含 PinAnim 中文面板等此前改动）；已装用户直接覆盖更新，注销桌面后生效
+
+#### 补丁记录
+
+- 对比基线：上一版整合包 `debs/com.novenazha.nzn_5.2.0_iphoneos-arm64.deb`（14,784,532 字节，MD5 `49139a803a77ac2a92815708985d3530`）
+- 本版包体：14,781,124 字节，MD5 `66c2d1a5c02c4e9508bf027239ac1f8d`，SHA256 `99e30622665499c9c2871999b98842be5285088ba522936729de07e1ceb55d5e`；归档仍为 `data.tar.xz`，`control` 与线上完全一致（MD5 `b5ab83350fb25f4a6897c89c0f39b3d5`）
+- 逐文件比对 1290 个文件，仅 1 个文件变化：`var/jb/Library/MobileSubstrate/DynamicLibraries/FloatingDockXVI.dylib`（167,168 字节，改后重签 `ldid2 -S`）
+- 二进制改动（ARM64 `nop = 0xd503201f`，共 4 处指令）：arm64e 切片文件偏移 `0x1dc14`、`0x1de1c`；arm64 切片文件偏移 `0x9d20`、`0x9f14`，均为转场钩子里的 `bl` → `nop`（另 2 处为签名哈希/链接信息随重签更新）
+- 上一版抽取记录（PinAnim 中文直写面板 3 文件替换）继续有效，本次未回退
+
+### 5.2.0（PinAnim 中文直写面板版）
+
+- 密码弹跳动画（PinAnim）中文面板改为直写系统侧完整 8 键偏好 `/var/mobile/Library/Preferences/net.sourceloc.pinanim.prefs.plist`，与 PinAnim.dylib 读取路径一致；总开关合并在「泽娜整合」主面板，不新增独立设置入口，也不再内嵌重复总开关
+- 读写偏好时自动补齐 8 键默认值，清理偏好后不会再写出单键残文件触发 SpringBoard 崩溃
+- 面板全中文分组（动画效果 / 强弱（动画幅度） / 速度 / 过渡效果 / 触感反馈（震动）），强弱与速度均为可见滑块；收紧段间留白、去掉段尾空行与底部「源码」链接
+- 已装用户直接覆盖更新，注销桌面后生效
+
+#### 抽取记录
+
+- 基线：源上现网 `debs/com.novenazha.nzn_5.2.0_iphoneos-arm64.deb`（14,778,864 字节，MD5 `c1250e08325ee6df7d01f50e0446392e`），归档 `data.tar.xz`
+- 上架包：14,784,532 字节，MD5 `49139a803a77ac2a92815708985d3530`，SHA256 `6c026274af83c182e9a914e1d5fc9ac2c078e0a18e9e005e09afd290d58dd73a`；归档同为 `data.tar.xz`；`control` 与线上完全一致（MD5 `b5ab83350fb25f4a6897c89c0f39b3d5`）
+- 逐文件比对共 1290 个文件，仅抽取替换以下 3 个文件，其余 1287 个文件字节不变：
+  1. `var/jb/Library/PreferenceBundles/PinAnimPrefs.bundle/PinAnimPrefs` —— 已签名中文 OC 面板，直写系统侧 8 键 plist 并发送 `net.sourceloc.pinanim.prefs/Update`
+  2. `var/jb/Library/PreferenceBundles/PinAnimPrefs.bundle/Root.plist` —— 中文分组、强弱/速度滑块、紧凑段距、去底部源码链接
+  3. `var/jb/Library/PreferenceBundles/NZNPrefs.bundle/NZNPrefs` —— 已签名整合主面板，PinAnim 外置开关同步直写系统侧 8 键 plist
+- 未改动：PinAnim.dylib、依赖/冲突声明、PreferenceLoader 入口、depictions 与其他插件文件
+
 ### 5.2.0（设置开关改名版）
 
 - 设置面板开关显示名调整：「锁屏美化」更名为「锁屏时钟位置」，「智能返回」更名为「智能手势返回」
